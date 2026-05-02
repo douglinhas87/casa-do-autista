@@ -1764,9 +1764,16 @@ input, select, textarea {
     height: calc(100% - 84px);
     background: rgba(0,0,0,0.5);
     z-index: 998;
-    display: none;
+    opacity: 0;
+    pointer-events: none;
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
+    transition: opacity 0.35s ease;
+}
+
+.menu-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 img {
@@ -2043,7 +2050,18 @@ html {
     .content-wrapper {
         margin-top: 0 !important;
     }
-    
+
+    .content-wrapper,
+    footer {
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+    }
+
+    body.menu-open.menu-push .content-wrapper,
+    body.menu-open.menu-push footer {
+        transform: translateY(var(--mobile-menu-height, 340px));
+    }
+
     .hero {
         margin-top: 0 !important;
         padding-top: 84px !important;
@@ -2178,10 +2196,6 @@ html {
     .menu-backdrop {
         top: 80px;
         height: calc(100% - 80px);
-    }
-    
-    .menu-backdrop.active {
-        display: block;
     }
     
     body.menu-open,

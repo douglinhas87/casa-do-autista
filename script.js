@@ -38,6 +38,8 @@ const DOM_CACHE = {
     logo: document.querySelector('.logo')
 };
 
+let mobileMenuScrollY = 0;
+
 const Utils = {
     debounce: (func, wait = 100) => {
         let timeout;
@@ -188,12 +190,31 @@ function setupMobileMenu() {
     
     function toggleMenu() {
         const isOpen = nav.classList.contains('active');
-        
+
+        if (!isOpen) {
+            mobileMenuScrollY = window.scrollY;
+            document.body.style.top = `-${mobileMenuScrollY}px`;
+            if (mobileMenuScrollY < 5) {
+                const navContentH = Math.min(nav.scrollHeight, window.innerHeight - 80);
+                document.documentElement.style.setProperty('--mobile-menu-height', `${80 + navContentH}px`);
+                document.body.classList.add('menu-push');
+            }
+        } else {
+            document.body.style.top = '';
+            document.body.classList.remove('menu-push');
+        }
+
         nav.classList.toggle('active');
         menuBtn.classList.toggle('active');
         document.body.classList.toggle('menu-open');
         document.documentElement.classList.toggle('menu-open');
         menuBtn.setAttribute('aria-expanded', (!isOpen).toString());
+
+        if (isOpen) {
+            const scrollTo = mobileMenuScrollY;
+            mobileMenuScrollY = 0;
+            window.scrollTo(0, scrollTo);
+        }
         
         let backdrop = document.querySelector('.menu-backdrop');
         
@@ -412,8 +433,13 @@ function setupWhatsAppButtons() {
                     nav.classList.remove('active');
                     menuBtn.classList.remove('active');
                     document.body.classList.remove('menu-open');
+                    document.body.classList.remove('menu-push');
                     document.documentElement.classList.remove('menu-open');
-                    
+                    document.body.style.top = '';
+                    const scrollTo = mobileMenuScrollY;
+                    mobileMenuScrollY = 0;
+                    window.scrollTo(0, scrollTo);
+
                     const backdrop = document.querySelector('.menu-backdrop');
                     if (backdrop) backdrop.remove();
                 }
