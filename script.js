@@ -473,6 +473,16 @@ function setupWhatsAppButtons() {
     });
 }
 
+function setupFooterAccordion() {
+    document.querySelectorAll('.footer-toggle').forEach(botao => {
+        botao.addEventListener('click', () => {
+            const coluna = botao.closest('.footer-unidade');
+            const aberta = coluna.classList.toggle('aberta');
+            botao.setAttribute('aria-expanded', aberta.toString());
+        });
+    });
+}
+
 function renderServicos() {
     if (!DOM_CACHE.cardsServicos) return;
     
@@ -538,6 +548,7 @@ function initializeApp() {
     setupMobileMenu();
     setupScrollAnimations();
     setupWhatsAppButtons();
+    setupFooterAccordion();
     
     window.addEventListener('resize', Utils.debounce(() => {
         const isMobileNow = Utils.isMobile();

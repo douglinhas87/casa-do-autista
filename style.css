@@ -290,7 +290,7 @@ nav a[href="#unidades"]:hover {
             rgba(10, 40, 80, 0.85),
             rgba(10, 40, 80, 0.6)
         ),
-        url("images/banners/banner-quebra-cabeca.png");
+        url("images/banners/banner-quebra-cabeca.webp");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -502,14 +502,14 @@ h3 span {
 }
 
 .essencia {
-    background: url('images/banners/banner-menina-feliz.png') center/cover no-repeat;
+    background: url('images/banners/banner-menina-feliz.webp') center/cover no-repeat;
     padding: 5rem 0;
     background-attachment: scroll;
 }
 
 @media (max-width: 768px) {
     .essencia {
-        background: url('images/banners/bg-branco-mobile.png') center/cover no-repeat;
+        background: url('images/banners/bg-branco-mobile.webp') center/cover no-repeat;
     }
     
     .essencia-texto h3 {
@@ -812,7 +812,7 @@ blockquote {
             rgba(10, 40, 80, 0.92),
             rgba(10, 40, 80, 0.65)
         ),
-        url("images/banners/banner-quebra-cabeca.png");
+        url("images/banners/banner-quebra-cabeca.webp");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -2173,7 +2173,7 @@ html {
                 rgba(10, 40, 80, 0.85),
                 rgba(10, 40, 80, 0.6)
             ),
-            url("images/banners/banner-quebra-cabeca.png") center center / cover no-repeat;
+            url("images/banners/banner-quebra-cabeca.webp") center center / cover no-repeat;
         z-index: 1;
     }
     
@@ -2988,5 +2988,104 @@ button.whatsapp-float {
 
     .footer-bottom {
         padding-bottom: calc(1.5rem + 70px);
+    }
+}
+
+.footer-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: default;
+    pointer-events: none;
+}
+
+.footer-toggle i {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    footer .footer-container {
+        text-align: left;
+        gap: 0;
+    }
+
+    footer .footer-unidade {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    footer .footer-unidade h4 {
+        margin: 0;
+        padding: 0;
+    }
+
+    footer .footer-unidade h4::after {
+        display: none;
+    }
+
+    .footer-toggle {
+        pointer-events: auto;
+        cursor: pointer;
+        width: 100%;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer-toggle i {
+        display: inline-block;
+        font-size: 0.85rem;
+        color: var(--destaque);
+        transition: transform 0.25s ease;
+    }
+
+    .footer-unidade.aberta .footer-toggle i {
+        transform: rotate(180deg);
+    }
+
+    .footer-unidade-conteudo {
+        display: none;
+        padding-bottom: 0.75rem;
+    }
+
+    .footer-unidade.aberta .footer-unidade-conteudo {
+        display: block;
+    }
+
+    footer .footer-unidade + .footer-col:not(.footer-unidade) {
+        margin-top: 2rem;
+    }
+
+    footer .footer-col:not(.footer-unidade) + .footer-col {
+        margin-top: 1.5rem;
+    }
+
+    footer .footer-col h4::after {
+        left: 0;
+        transform: none;
+    }
+
+    footer .footer-item,
+    footer .footer-social-link {
+        justify-content: flex-start;
+        min-height: 44px;
+        margin-bottom: 0;
+        padding: 0.45rem 0;
+    }
+
+    footer .footer-item i {
+        margin-top: 0.3rem;
+    }
+
+    footer .footer-social-link {
+        gap: 0.7rem;
+    }
+
+    footer .footer-social-link i {
+        width: 1.1rem;
+        font-size: 1rem;
     }
 }
