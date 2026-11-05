@@ -27,7 +27,7 @@
                 <a href="#sobre">Nossa Essência</a>
                 <a href="#servicos">Terapias</a>
                 <a href="#unidades">Unidades</a>
-                <a href="https://wa.me/558179059047" class="btn-destaque" target="_blank" rel="noopener">
+                <a href="#agendamento" class="btn-destaque">
                     <i class="fab fa-whatsapp"></i> Agendar
                 </a>
             </nav>
@@ -109,10 +109,21 @@
                             </ul>
                             
                             <div class="whatsapp-cta">
-                                <p class="cta-text">Clique abaixo para iniciar sua conversa:</p>
-                                <a href="https://wa.me/558179059047" class="whatsapp-btn" target="_blank" rel="noopener">
-                                    <i class="fab fa-whatsapp"></i> Conversar no WhatsApp
-                                </a>
+                                <p class="cta-text">Escolha a unidade para iniciar sua conversa:</p>
+                                <div class="whatsapp-unidades">
+                                    <a href="https://wa.me/558179059047" class="whatsapp-btn" target="_blank" rel="noopener"
+                                       data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
+                                        <i class="fab fa-whatsapp"></i> Pina
+                                    </a>
+                                    <a href="https://wa.me/5581973334121" class="whatsapp-btn" target="_blank" rel="noopener"
+                                       data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
+                                        <i class="fab fa-whatsapp"></i> Paulista
+                                    </a>
+                                    <a href="https://wa.me/558179059047" class="whatsapp-btn" target="_blank" rel="noopener"
+                                       data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
+                                        <i class="fab fa-whatsapp"></i> Piedade
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         
@@ -227,7 +238,7 @@
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Rua Capitão Rebelinho, 330<br>Pina, Recife / PE</span>
                 </a>
-                <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp-fixo>
+                <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
                     <i class="fab fa-whatsapp"></i>
                     <span>(81) 97905-9047</span>
                 </a>
@@ -243,7 +254,7 @@
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Av. Marechal Floriano Peixoto, 60<br>Centro, Paulista / PE</span>
                 </a>
-                <a href="https://wa.me/5581973334121" target="_blank" rel="noopener" class="footer-item" data-whatsapp-fixo>
+                <a href="https://wa.me/5581973334121" target="_blank" rel="noopener" class="footer-item" data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
                     <i class="fab fa-whatsapp"></i>
                     <span>(81) 97333-4121</span>
                 </a>
@@ -259,7 +270,7 @@
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Av. Bernardo Vieira de Melo, 1390<br>Piedade, Jaboatão dos Guararapes / PE</span>
                 </a>
-                <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp-fixo>
+                <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
                     <i class="fab fa-whatsapp"></i>
                     <span>(81) 97905-9047</span>
                 </a>
@@ -318,10 +329,29 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/558179059047" class="whatsapp-float" target="_blank" rel="noopener">
+    <div class="whatsapp-float-menu" id="whatsapp-float-menu" hidden>
+        <p class="whatsapp-float-menu-titulo">Agendar em qual unidade?</p>
+        <a href="https://wa.me/558179059047" target="_blank" rel="noopener"
+           data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
+            <i class="fas fa-map-marker-alt"></i>
+            <span><strong>Pina</strong><small>Recife / PE</small></span>
+        </a>
+        <a href="https://wa.me/5581973334121" target="_blank" rel="noopener"
+           data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
+            <i class="fas fa-map-marker-alt"></i>
+            <span><strong>Paulista</strong><small>Centro, Paulista / PE</small></span>
+        </a>
+        <a href="https://wa.me/558179059047" target="_blank" rel="noopener"
+           data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
+            <i class="fas fa-map-marker-alt"></i>
+            <span><strong>Piedade</strong><small>Jaboatão dos Guararapes / PE</small></span>
+        </a>
+    </div>
+
+    <button type="button" class="whatsapp-float" aria-expanded="false" aria-controls="whatsapp-float-menu" aria-label="Agendar consulta pelo WhatsApp">
         <i class="fab fa-whatsapp"></i>
         <span>Agendar Consulta</span>
-    </a>
+    </button>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>

@@ -2784,3 +2784,111 @@ body.loaded {
         height: auto;
     }
 }
+.whatsapp-unidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.whatsapp-unidades .whatsapp-btn {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+}
+
+button.whatsapp-float {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.whatsapp-float.ativo {
+    background: #128C7E;
+    animation: none;
+}
+
+.whatsapp-float-menu {
+    position: fixed;
+    right: 2rem;
+    bottom: calc(2rem + 72px);
+    width: 270px;
+    background: var(--branco);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 0.75rem;
+    z-index: 1001;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: bottom right;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-float-menu.aberto {
+    opacity: 1;
+    transform: none;
+}
+
+.whatsapp-float-menu-titulo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+    padding: 0.25rem 0.6rem 0.5rem;
+}
+
+.whatsapp-float-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.6rem;
+    border-radius: 10px;
+    color: var(--azul-escuro);
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.whatsapp-float-menu a:hover,
+.whatsapp-float-menu a:focus-visible {
+    background: rgba(37, 211, 102, 0.12);
+}
+
+.whatsapp-float-menu a i {
+    color: #25D366;
+    width: 1.2rem;
+    text-align: center;
+}
+
+.whatsapp-float-menu a span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.whatsapp-float-menu a small {
+    font-size: 0.78rem;
+    color: var(--cinza-escuro);
+}
+
+@media (max-width: 768px) {
+    .whatsapp-unidades {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .whatsapp-float-menu {
+        right: 15px;
+        bottom: calc(20px + 68px);
+    }
+}
+
+@media (max-width: 480px) {
+    .whatsapp-float-menu {
+        right: 10px;
+        bottom: calc(15px + 64px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float-menu {
+        transition: none;
+    }
+}

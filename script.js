@@ -31,8 +31,8 @@ const SERVICOS = [
 const DOM_CACHE = {
     cardsServicos: document.getElementById('cards-servicos'),
     footerCopy: document.querySelector('.copyright'),
-    whatsappBtn: document.querySelector('.whatsapp-btn'),
     whatsappFloat: document.querySelector('.whatsapp-float'),
+    whatsappFloatMenu: document.getElementById('whatsapp-float-menu'),
     mobileMenuBtn: document.querySelector('.menu-mobile-btn'),
     nav: document.querySelector('nav'),
     logo: document.querySelector('.logo')
@@ -49,14 +49,13 @@ const Utils = {
         };
     },
 
-    formatWhatsAppMessage: () => {
-        const defaultMessage = `Olá, gostaria de agendar uma consulta na Casa do Autista. Por favor, podem me informar sobre horários disponíveis?`;
+    formatWhatsAppMessage: (unidade) => {
+        const defaultMessage = `Olá, gostaria de agendar uma consulta na Casa do Autista, unidade ${unidade}. Por favor, podem me informar sobre horários disponíveis?`;
         return encodeURIComponent(defaultMessage);
     },
 
-    generateWhatsAppLink: () => {
-        const phoneNumber = '558179059047';
-        const message = Utils.formatWhatsAppMessage();
+    generateWhatsAppLink: (phoneNumber, unidade) => {
+        const message = Utils.formatWhatsAppMessage(unidade);
         return `https://wa.me/${phoneNumber}?text=${message}`;
     },
 
@@ -374,7 +373,6 @@ function setupUnidadesInteraction() {
         const mapaSrc = unidadeCard.dataset.map;
         const endereco = unidadeCard.dataset.endereco;
         const mapsLinkUrl = unidadeCard.dataset.mapslink;
-        const whatsapp = unidadeCard.dataset.whatsapp;
         const whatsappExibicao = unidadeCard.dataset.whatsappExibicao;
         const telefone = unidadeCard.dataset.telefone;
         const telefoneExibicao = unidadeCard.dataset.telefoneExibicao;
@@ -401,10 +399,6 @@ function setupUnidadesInteraction() {
             mapsLink.href = mapsLinkUrl;
         }
 
-        if (whatsapp) {
-            atualizarLinksWhatsApp(whatsapp);
-        }
-
         if (whatsappExibicao && whatsappElement) {
             whatsappElement.textContent = whatsappExibicao;
         }
@@ -417,14 +411,6 @@ function setupUnidadesInteraction() {
         }
     }
 
-    function atualizarLinksWhatsApp(numero) {
-        const whatsappLinks = document.querySelectorAll('[href*="wa.me"]:not([data-whatsapp-fixo])');
-        whatsappLinks.forEach(link => {
-            const newHref = link.href.replace(/wa\.me\/\d+/, `wa.me/${numero}`);
-            link.href = newHref;
-        });
-    }
-    
     unidadesCards.forEach(card => {
         card.addEventListener('click', () => trocarUnidade(card));
     });
@@ -436,48 +422,55 @@ function setupUnidadesInteraction() {
 }
 
 function setupWhatsAppButtons() {
-    const whatsappLink = Utils.generateWhatsAppLink();
-    
-    if (DOM_CACHE.whatsappBtn) {
-        DOM_CACHE.whatsappBtn.href = whatsappLink;
-        DOM_CACHE.whatsappBtn.setAttribute('target', '_blank');
-        DOM_CACHE.whatsappBtn.setAttribute('rel', 'noopener');
-    }
-    
-    if (DOM_CACHE.whatsappFloat) {
-        DOM_CACHE.whatsappFloat.href = whatsappLink;
-        DOM_CACHE.whatsappFloat.setAttribute('target', '_blank');
-        DOM_CACHE.whatsappFloat.setAttribute('rel', 'noopener');
-    }
-    
-    const navWhatsappBtn = document.querySelector('nav a.btn-destaque');
-    if (navWhatsappBtn) {
-        navWhatsappBtn.href = whatsappLink;
-        navWhatsappBtn.setAttribute('target', '_blank');
-        navWhatsappBtn.setAttribute('rel', 'noopener');
-        
-        if (Utils.isMobile()) {
-            navWhatsappBtn.addEventListener('click', function() {
-                const nav = document.querySelector('nav');
-                const menuBtn = document.querySelector('.menu-mobile-btn');
-                
-                if (nav && nav.classList.contains('active')) {
-                    nav.classList.remove('active');
-                    menuBtn.classList.remove('active');
-                    document.body.classList.remove('menu-open');
-                    document.body.classList.remove('menu-push');
-                    document.documentElement.classList.remove('menu-open');
-                    document.body.style.top = '';
-                    const scrollTo = mobileMenuScrollY;
-                    mobileMenuScrollY = 0;
-                    window.scrollTo(0, scrollTo);
+    document.querySelectorAll('[data-whatsapp-unidade]').forEach(link => {
+        link.href = Utils.generateWhatsAppLink(link.dataset.whatsapp, link.dataset.whatsappUnidade);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+    });
 
-                    const backdrop = document.querySelector('.menu-backdrop');
-                    if (backdrop) backdrop.remove();
-                }
-            });
-        }
+    const floatBtn = DOM_CACHE.whatsappFloat;
+    const floatMenu = DOM_CACHE.whatsappFloatMenu;
+    if (!floatBtn || !floatMenu) return;
+
+    function abrirMenu() {
+        floatMenu.hidden = false;
+        requestAnimationFrame(() => floatMenu.classList.add('aberto'));
+        floatBtn.classList.add('ativo');
+        floatBtn.setAttribute('aria-expanded', 'true');
     }
+
+    function fecharMenu() {
+        floatMenu.classList.remove('aberto');
+        floatBtn.classList.remove('ativo');
+        floatBtn.setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+            if (!floatMenu.classList.contains('aberto')) floatMenu.hidden = true;
+        }, 200);
+    }
+
+    floatBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (floatMenu.classList.contains('aberto')) {
+            fecharMenu();
+        } else {
+            abrirMenu();
+        }
+    });
+
+    floatMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+
+    document.addEventListener('click', (e) => {
+        if (floatMenu.classList.contains('aberto') && !floatMenu.contains(e.target)) {
+            fecharMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && floatMenu.classList.contains('aberto')) {
+            fecharMenu();
+            floatBtn.focus();
+        }
+    });
 }
 
 function renderServicos() {
