@@ -340,12 +340,37 @@ function setupUnidadesInteraction() {
     const telefoneElement = document.getElementById('telefone-unidade');
     const mapsLink = document.getElementById('link-maps');
 
+    const unidadesContent = document.querySelector('.unidades-content');
+
     if (!unidadesCards.length || !mapaIframe) return;
 
-    function atualizarUnidade(unidadeCard) {
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURACAO_SAIDA = reduzirMovimento ? 0 : 250;
+    let trocaAtual = 0;
+
+    mapaIframe.addEventListener('load', () => mapaIframe.classList.remove('carregando'));
+
+    function trocarUnidade(unidadeCard) {
+        if (unidadeCard.classList.contains('active')) return;
+
         unidadesCards.forEach(card => card.classList.remove('active'));
         unidadeCard.classList.add('active');
 
+        const troca = ++trocaAtual;
+        if (unidadesContent) unidadesContent.classList.add('trocando');
+        mapaIframe.classList.add('carregando');
+
+        setTimeout(() => {
+            if (troca !== trocaAtual) return;
+            atualizarUnidade(unidadeCard);
+            if (unidadesContent) unidadesContent.classList.remove('trocando');
+            setTimeout(() => {
+                if (troca === trocaAtual) mapaIframe.classList.remove('carregando');
+            }, 2500);
+        }, DURACAO_SAIDA);
+    }
+
+    function atualizarUnidade(unidadeCard) {
         const mapaSrc = unidadeCard.dataset.map;
         const endereco = unidadeCard.dataset.endereco;
         const mapsLinkUrl = unidadeCard.dataset.mapslink;
@@ -355,7 +380,7 @@ function setupUnidadesInteraction() {
         const telefoneExibicao = unidadeCard.dataset.telefoneExibicao;
         const horario = unidadeCard.dataset.horario;
 
-        if (mapaSrc && mapaIframe) {
+        if (mapaSrc && mapaIframe && mapaIframe.getAttribute('src') !== mapaSrc) {
             mapaIframe.src = mapaSrc;
         }
         
@@ -401,7 +426,7 @@ function setupUnidadesInteraction() {
     }
     
     unidadesCards.forEach(card => {
-        card.addEventListener('click', () => atualizarUnidade(card));
+        card.addEventListener('click', () => trocarUnidade(card));
     });
     
     const unidadeAtiva = document.querySelector('.unidade-card.active');

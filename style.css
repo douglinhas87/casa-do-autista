@@ -1182,6 +1182,41 @@ blockquote {
     text-decoration: none;
 }
 
+.info-unidade-extra p[hidden] {
+    display: none;
+}
+
+.unidades-mapa {
+    background: var(--cinza-medio);
+}
+
+#mapa-unidade {
+    transition: opacity 0.4s ease;
+}
+
+#mapa-unidade.carregando {
+    opacity: 0;
+}
+
+.unidades-info > * {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.unidades-content:not(.trocando) .unidades-info > :nth-child(2) { transition-delay: 0.06s; }
+.unidades-content:not(.trocando) .unidades-info > :nth-child(3) { transition-delay: 0.12s; }
+
+.unidades-content.trocando .unidades-info > * {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mapa-unidade,
+    .unidades-info > * {
+        transition: none;
+    }
+}
+
 .btn-mapa-minimalista {
     background: var(--azul-gradient-premium) !important;
     color: white !important;
