@@ -3089,3 +3089,92 @@ button.whatsapp-float {
         font-size: 1rem;
     }
 }
+
+.essencia-texto h3 span {
+    text-shadow: none;
+}
+
+.whatsapp-btn-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+}
+
+.whatsapp-btn-texto small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .essencia .essencia-texto p {
+        text-align: left;
+    }
+
+    .whatsapp-agendamento-card .whatsapp-header {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 0.9rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .whatsapp-agendamento-card .whatsapp-header i {
+        width: 46px;
+        height: 46px;
+        font-size: 1.6rem;
+        margin-bottom: 0;
+    }
+
+    #agendamento {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #agendamento .container {
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    .whatsapp-agendamento-card .whatsapp-info h4 {
+        font-size: 1.1rem;
+        line-height: 1.25;
+        margin-bottom: 0.25rem;
+    }
+
+    .whatsapp-agendamento-card .whatsapp-info p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    #agendamento .beneficios-lista {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0 !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    #agendamento .beneficios-lista li {
+        margin: 0 !important;
+        padding: 0.35rem 0.7rem !important;
+        min-height: 0 !important;
+        align-items: center !important;
+        gap: 0.35rem;
+        font-size: 0.8rem !important;
+        line-height: 1.2 !important;
+        background: rgba(14, 53, 106, 0.06);
+        border-radius: 999px;
+    }
+
+    #agendamento .beneficios-lista li i {
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        font-size: 0.8rem !important;
+    }
+}
