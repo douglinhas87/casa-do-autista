@@ -14,17 +14,17 @@ const SERVICOS = [
     { icone: "mdi:puzzle", titulo: "Supervisão ABA", cor: "lilas" },
     { icone: "material-symbols:psychology", titulo: "Psicologia", cor: "rosa" },
     { icone: "material-symbols:neurology", titulo: "Avaliação Neuropsicológica", cor: "amarelo" },
-    { icone: "mdi:hand-heart", titulo: "Terapia Ocupacional (Integração Sensorial / AVD)", cor: "azul" },
-    { icone: "mdi:silverware-fork-knife", titulo: "Terapia Alimentar (Nutrição / Cozinha Terapêutica)", cor: "rosa" },
+    { icone: "mdi:hand-heart", titulo: "Terapia Ocupacional", subtitulo: "Integração Sensorial / AVD", cor: "azul" },
+    { icone: "mdi:silverware-fork-knife", titulo: "Terapia Alimentar", subtitulo: "Nutrição / Cozinha Terapêutica", cor: "rosa" },
     { icone: "mdi:account-voice", titulo: "Fonoaudiologia", cor: "azul" },
-    { icone: "mdi:run-fast", titulo: "Psicomotricidade (Funcional e Relacional)", cor: "verde" },
-    { icone: "mdi:book-open-variant", titulo: "Psicopedagogia (Clínica e Institucional)", cor: "lilas" },
+    { icone: "mdi:run-fast", titulo: "Psicomotricidade", subtitulo: "Funcional e Relacional", cor: "verde" },
+    { icone: "mdi:book-open-variant", titulo: "Psicopedagogia", subtitulo: "Clínica e Institucional", cor: "lilas" },
     { icone: "mdi:arm-flex-outline", titulo: "Fisioterapia Motora", cor: "verde" },
     { icone: "mdi:music-note", titulo: "Musicoterapia", cor: "rosa" },
     { icone: "mdi:horse-variant", titulo: "Equoterapia", cor: "amarelo" },
     { icone: "mdi:pool", titulo: "Terapia Aquática", cor: "azul" },
     { icone: "mdi:account-group", titulo: "Treinamento Parental", cor: "lilas" },
-    { icone: "mdi:home-heart", titulo: "Acompanhamento Terapêutico (AT) – Escolar / Domiciliar / Clínico", cor: "rosa" },
+    { icone: "mdi:home-heart", titulo: "Acompanhamento Terapêutico (AT)", subtitulo: "Escolar / Domiciliar / Clínico", cor: "rosa" },
     { icone: "mdi:school-outline", titulo: "Treinamentos e Capacitações", cor: "verde" }
 ];
 
@@ -488,6 +488,7 @@ function renderServicos() {
                 </iconify-icon>
             </div>
             <h4>${servico.titulo}</h4>
+            ${servico.subtitulo ? `<p class="card-subtitulo">${servico.subtitulo}</p>` : ''}
         </div>
     `).join('');
     

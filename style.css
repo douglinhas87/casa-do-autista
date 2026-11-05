@@ -2892,3 +2892,101 @@ button.whatsapp-float {
         transition: none;
     }
 }
+
+.card-subtitulo {
+    margin-top: -0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: rgba(14, 53, 106, 0.7);
+}
+
+@media (max-width: 768px) {
+    #servicos .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 0.75rem;
+        padding: 0;
+    }
+
+    #servicos .card {
+        padding: 1.1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #servicos .icone-wrapper {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        margin-bottom: 0.7rem;
+    }
+
+    #servicos .card .icone-servico {
+        font-size: 1.6rem;
+    }
+
+    #servicos .card h4 {
+        font-size: 0.92rem;
+        line-height: 1.3;
+        margin-bottom: 0;
+    }
+
+    #servicos .card-subtitulo {
+        margin-top: 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    .unidades .unidades-container {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0.3rem;
+        padding: 0.35rem;
+        margin: 0 1rem 1.25rem;
+        background: var(--branco);
+        border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .unidades .unidade-card {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+        padding: 0.7rem 0.4rem;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        box-shadow: none;
+        transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .unidades .unidade-card.active {
+        border: none;
+        background: var(--azul-escuro);
+    }
+
+    .unidades .unidade-card h4 {
+        font-size: 0.95rem;
+        margin: 0;
+        transition: color 0.25s ease;
+    }
+
+    .unidades .unidade-card.active h4 {
+        color: var(--branco);
+    }
+
+    .unidades .unidade-card > p,
+    .unidades .unidade-card > span,
+    .unidade-prefixo {
+        display: none;
+    }
+
+    .unidades .unidades-content {
+        margin-top: 0 !important;
+    }
+
+    .footer-bottom {
+        padding-bottom: calc(1.5rem + 70px);
+    }
+}
