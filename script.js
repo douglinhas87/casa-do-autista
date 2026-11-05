@@ -193,14 +193,8 @@ function setupMobileMenu() {
         if (!isOpen) {
             mobileMenuScrollY = window.scrollY;
             document.body.style.top = `-${mobileMenuScrollY}px`;
-            if (mobileMenuScrollY < 5) {
-                const navContentH = Math.min(nav.scrollHeight, window.innerHeight - 80);
-                document.documentElement.style.setProperty('--mobile-menu-height', `${80 + navContentH}px`);
-                document.body.classList.add('menu-push');
-            }
         } else {
             document.body.style.top = '';
-            document.body.classList.remove('menu-push');
         }
 
         nav.classList.toggle('active');
@@ -473,6 +467,23 @@ function setupWhatsAppButtons() {
     });
 }
 
+function setupNavAtivo() {
+    const links = document.querySelectorAll('nav a.nav-link');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(entradas => {
+        entradas.forEach(entrada => {
+            const link = document.querySelector(`nav a.nav-link[href="#${entrada.target.id}"]`);
+            if (link) link.classList.toggle('ativo', entrada.isIntersecting);
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    links.forEach(link => {
+        const secao = document.querySelector(link.getAttribute('href'));
+        if (secao) observer.observe(secao);
+    });
+}
+
 function setupFooterAccordion() {
     document.querySelectorAll('.footer-toggle').forEach(botao => {
         botao.addEventListener('click', () => {
@@ -549,6 +560,7 @@ function initializeApp() {
     setupScrollAnimations();
     setupWhatsAppButtons();
     setupFooterAccordion();
+    setupNavAtivo();
     
     window.addEventListener('resize', Utils.debounce(() => {
         const isMobileNow = Utils.isMobile();
