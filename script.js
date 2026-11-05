@@ -335,26 +335,26 @@ function setupUnidadesInteraction() {
     const mapaIframe = document.getElementById('mapa-unidade');
     const enderecoElement = document.getElementById('endereco-unidade');
     const horarioElement = document.getElementById('horario-unidade');
-    const footerHorario = document.getElementById('footer-horario');
+    const whatsappElement = document.getElementById('whatsapp-unidade');
+    const telefoneLinha = document.getElementById('telefone-unidade-linha');
+    const telefoneElement = document.getElementById('telefone-unidade');
     const mapsLink = document.getElementById('link-maps');
-    
+
     if (!unidadesCards.length || !mapaIframe) return;
-    
+
     function atualizarUnidade(unidadeCard) {
-        if (unidadeCard.classList.contains('em-breve')) {
-            alert('Unidade Paulista em breve! Fique atento às nossas redes sociais para a data de inauguração.');
-            return;
-        }
-        
         unidadesCards.forEach(card => card.classList.remove('active'));
         unidadeCard.classList.add('active');
-        
+
         const mapaSrc = unidadeCard.dataset.map;
         const endereco = unidadeCard.dataset.endereco;
         const mapsLinkUrl = unidadeCard.dataset.mapslink;
         const whatsapp = unidadeCard.dataset.whatsapp;
+        const whatsappExibicao = unidadeCard.dataset.whatsappExibicao;
+        const telefone = unidadeCard.dataset.telefone;
+        const telefoneExibicao = unidadeCard.dataset.telefoneExibicao;
         const horario = unidadeCard.dataset.horario;
-        
+
         if (mapaSrc && mapaIframe) {
             mapaIframe.src = mapaSrc;
         }
@@ -369,24 +369,31 @@ function setupUnidadesInteraction() {
         }
         
         if (horario && horarioElement) {
-            horarioElement.textContent = horario;
+            horarioElement.innerHTML = horario.split('|').map(linha => linha.trim()).join('<br>');
         }
-        
-        if (horario && footerHorario) {
-            footerHorario.textContent = horario.replace(' | ', '\n');
-        }
-        
+
         if (mapsLinkUrl && mapsLink) {
             mapsLink.href = mapsLinkUrl;
         }
-        
+
         if (whatsapp) {
             atualizarLinksWhatsApp(whatsapp);
         }
+
+        if (whatsappExibicao && whatsappElement) {
+            whatsappElement.textContent = whatsappExibicao;
+        }
+
+        if (telefoneLinha && telefoneElement) {
+            telefoneLinha.hidden = !telefone;
+            telefoneElement.innerHTML = telefone
+                ? `<a href="tel:+${telefone}">${telefoneExibicao || telefone}</a>`
+                : '';
+        }
     }
-    
+
     function atualizarLinksWhatsApp(numero) {
-        const whatsappLinks = document.querySelectorAll('[href*="wa.me"]');
+        const whatsappLinks = document.querySelectorAll('[href*="wa.me"]:not([data-whatsapp-fixo])');
         whatsappLinks.forEach(link => {
             const newHref = link.href.replace(/wa\.me\/\d+/, `wa.me/${numero}`);
             link.href = newHref;
