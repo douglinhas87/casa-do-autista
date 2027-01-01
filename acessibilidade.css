@@ -1,0 +1,43 @@
+/* Navegação por teclado */
+.pular-conteudo {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    background: #fff;
+    color: #0e356a;
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.pular-conteudo:focus {
+    transform: none;
+}
+
+:focus-visible {
+    outline: 3px solid #fca404 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #0e356a !important;
+}
+
+main:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Quem já pede menos movimento no sistema recebe isso */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

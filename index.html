@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="description" content="Clínica especializada em terapia multidisciplinar para autismo com valores cristãos">
     <title>Casa do Autista | Terapia Multidisciplinar</title>
     
@@ -11,24 +11,26 @@
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="style.css"/>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="acessibilidade.css">
     <link rel="icon" href="images/icons/favicon.png" type="image/x-icon">
 </head>
 <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
     <div class="fita-autismo"></div>
     <header>
         <div class="container">
             <div class="logo" id="logo-topo">
                 <img src="images/logos/logo_casa do autista_hor.png" alt="Logo Casa do Autista"/>
             </div>
-            <button class="menu-mobile-btn" aria-label="Menu">
+            <button class="menu-mobile-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
                 <span></span>
             </button>
-            <nav>
+            <nav id="menu-principal" aria-label="Menu principal">
                 <a href="#sobre" class="nav-link">Nossa Essência</a>
                 <a href="#servicos" class="nav-link">Terapias</a>
                 <a href="#unidades" class="nav-link">Unidades</a>
                 <a href="#agendamento" class="btn-destaque">
-                    <i class="fab fa-whatsapp"></i> Agendar
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Agendar
                 </a>
                 <div class="nav-extra">
                     <a href="https://www.instagram.com/casadoautistape/" target="_blank" rel="noopener">Instagram</a>
@@ -39,11 +41,11 @@
         </div>
     </header>
 
-    <main class="content-wrapper">
+    <main class="content-wrapper" id="conteudo" tabindex="-1">
         <section class="hero">
             <div class="hero-content">
                 <div class="hero-texto-destaque">
-                    <h2><span class="text-bold">Muito mais</span> do que uma <span class="text-bold">clínica</span>!</h2>
+                    <h1><span class="text-bold">Muito mais</span> do que uma <span class="text-bold">clínica</span>!</h1>
                     <div class="hero-frases">
                         <p class="destaque"><span class="text-light">UM</span> <span class="text-bold">SONHO</span></p>
                         <p class="destaque"><span class="text-light">UM</span> <span class="text-bold">PROPÓSITO</span></p>
@@ -60,7 +62,7 @@
         <section id="sobre" class="essencia">
             <div class="container">
                 <div class="essencia-texto right-align" data-aos="fade-right" data-aos-duration="800">
-                    <h3>Nossa <span>Missão</span></h3>
+                    <h2>Nossa <span>Missão</span></h2>
                     <p>Um espaço fundamentado nos valores cristãos de amor ao próximo, cuidado, respeito e valorização da vida.</p>
                     <p>Nossa missão é oferecer os tratamentos terapêuticos de excelência, com profissionais capacitados, promovendo inclusão, desenvolvimento e acolhimento às famílias.</p>
                     <blockquote>Nosso propósito não é ser apenas mais uma clínica e sim fazer parte do crescimento, desenvolvimento, celebrando cada avanço, cada conquista, é fazer a diferença na vida das pessoas.</blockquote>
@@ -70,7 +72,7 @@
 
         <section id="servicos" class="servicos">
             <div class="container">
-                <h3 data-aos="fade-up" data-aos-duration="600">Nossas <span>Especialidades</span></h3>
+                <h2 data-aos="fade-up" data-aos-duration="600">Nossas <span>Especialidades</span></h2>
                 <div class="cards-container" id="cards-servicos"></div>
             </div>
         </section>
@@ -79,7 +81,7 @@
         SEÇÃO DE CONVÊNIOS - REATIVAR FUTURAMENTE
         <section id="convenios" class="servicos" style="background-color: var(--branco);">
             <div class="container">
-                <h3 data-aos="fade-up" data-aos-duration="600">Convênios <span>Aceitos</span></h3>
+                <h2 data-aos="fade-up" data-aos-duration="600">Convênios <span>Aceitos</span></h2>
                 <div class="cards-container" id="cards-convenios"></div>
                 <p style="text-align: center; margin-top: 2rem; font-style: italic;">
                     * Consulte nossa equipe para confirmar a cobertura
@@ -91,25 +93,25 @@
         <section id="agendamento" class="agendamento">
             <div class="container">
                 <div class="section-header" data-aos="fade-up" data-aos-duration="600">
-                    <h3>Agende sua <span>Consulta</span></h3>
+                    <h2>Agende sua <span>Consulta</span></h2>
                     <p class="section-subtitle">Entre em contato diretamente pelo WhatsApp para agendar sua consulta ou tirar dúvidas:</p>
                 </div>
                 
                 <div class="whatsapp-agendamento-container" data-aos="zoom-in" data-aos-duration="800">
                     <div class="whatsapp-agendamento-card">
                         <div class="whatsapp-header">
-                            <i class="fab fa-whatsapp"></i>
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
                             <div class="whatsapp-info">
-                                <h4>Atendimento Personalizado</h4>
+                                <h3>Atendimento Personalizado</h3>
                                 <p>Nossa equipe está disponível para tirar suas dúvidas</p>
                             </div>
                         </div>
                         
                         <div class="whatsapp-content">
                             <ul class="beneficios-lista">
-                                <li><i class="fas fa-check-circle"></i> Resposta rápida</li>
-                                <li><i class="fas fa-check-circle"></i> Horários flexíveis</li>
-                                <li><i class="fas fa-check-circle"></i> Atendimento humanizado</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Resposta rápida</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Horários flexíveis</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Atendimento humanizado</li>
                             </ul>
                             
                             <div class="whatsapp-cta">
@@ -117,17 +119,17 @@
                                 <div class="whatsapp-unidades">
                                     <a href="https://wa.me/558179059047" class="whatsapp-btn" target="_blank" rel="noopener"
                                        data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
-                                        <i class="fab fa-whatsapp"></i>
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                                         <span class="whatsapp-btn-texto">Pina<small>Recife</small></span>
                                     </a>
                                     <a href="https://wa.me/5581973334121" class="whatsapp-btn" target="_blank" rel="noopener"
                                        data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
-                                        <i class="fab fa-whatsapp"></i>
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                                         <span class="whatsapp-btn-texto">Paulista<small>Paulista</small></span>
                                     </a>
                                     <a href="https://wa.me/558179059047" class="whatsapp-btn" target="_blank" rel="noopener"
                                        data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
-                                        <i class="fab fa-whatsapp"></i>
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                                         <span class="whatsapp-btn-texto">Piedade<small>Jaboatão</small></span>
                                     </a>
                                 </div>
@@ -135,7 +137,7 @@
                         </div>
                         
                         <div class="whatsapp-footer">
-                            <p><i class="far fa-clock"></i> Atendimento em todas as unidades</p>
+                            <p><i class="far fa-clock" aria-hidden="true"></i> Atendimento em todas as unidades</p>
                         </div>
                     </div>
                 </div>
@@ -144,13 +146,13 @@
 
         <section id="unidades" class="unidades">
             <div class="container">
-                <h3 data-aos="fade-up" data-aos-duration="600">Nossas <span>Unidades</span></h3>
+                <h2 data-aos="fade-up" data-aos-duration="600">Nossas <span>Unidades</span></h2>
                 <p class="section-subtitle" style="text-align:center; margin-bottom:2rem;">
                     Escolha a unidade mais próxima de você
                 </p>
 
                 <div class="unidades-container" data-aos="fade-up" data-aos-duration="700">
-                    <div class="unidade-card active"
+                    <div class="unidade-card active" role="button" tabindex="0" aria-pressed="true"
                         data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.3751110723663!2d-34.88370012388902!3d-8.093780591943654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1fc9b9989baf%3A0x6dae4cb263b0ef23!2sCasa%20do%20Autista%20-%20Cl%C3%ADnica%20Especializada%20de%20Tratamento%20Multidisciplinar!5e0!3m2!1spt-BR!2sbr!4v1735860000000!5m2!1spt-BR!2sbr"
                         data-endereco="Rua Capitão Rebelinho, 330 - Pina, Recife/PE"
                         data-mapslink="https://www.google.com/maps/place/Casa+do+Autista+-+Cl%C3%ADnica+Especializada+de+Tratamento+Multidisciplinar/@-8.0937935,-34.8836407,17z/data=!4m15!1m8!3m7!1s0x7ab1f6aa6106093:0x58daffe4020d864d!2sR.+Cap.+Rebelinho,+330+-+Pina,+Recife+-+PE,+51011-010!3b1!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11c4k_2l20!3m5!1s0x7ab1fc9b9989baf:0x6dae4cb263b0ef23!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11xrlkc_jm?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoKLDEwMDc5MjA2N0gBUAM%3D"
@@ -159,12 +161,12 @@
                         data-telefone="558130728638"
                         data-telefone-exibicao="(81) 3072-8638"
                         data-horario="Segunda a Quarta: 8h às 21h | Quinta a Sexta: 8h às 18h | Sábado: 8h às 17h">
-                        <h4><span class="unidade-prefixo">Unidade </span>Pina</h4>
+                        <h3><span class="unidade-prefixo">Unidade </span>Pina</h3>
                         <p>Rua Capitão Rebelinho, 330</p>
                         <span>Recife / PE</span>
                     </div>
 
-                    <div class="unidade-card"
+                    <div class="unidade-card" role="button" tabindex="0" aria-pressed="false"
                         data-map="https://maps.google.com/maps?q=Av.%20Marechal%20Floriano%20Peixoto%2C%2060%20-%20Centro%2C%20Paulista%20-%20PE&z=17&output=embed"
                         data-endereco="Av. Marechal Floriano Peixoto, 60 - Centro, Paulista/PE"
                         data-mapslink="https://www.google.com/maps/search/?api=1&query=Av.%20Marechal%20Floriano%20Peixoto%2C%2060%20-%20Centro%2C%20Paulista%20-%20PE"
@@ -173,19 +175,19 @@
                         data-telefone="558140428053"
                         data-telefone-exibicao="(81) 4042-8053"
                         data-horario="Segunda a Quarta: 8h às 21h | Quinta a Sexta: 8h às 18h | Sábado: 8h às 17h">
-                        <h4><span class="unidade-prefixo">Unidade </span>Paulista</h4>
+                        <h3><span class="unidade-prefixo">Unidade </span>Paulista</h3>
                         <p>Av. Marechal Floriano Peixoto, 60</p>
                         <span>Centro, Paulista / PE</span>
                     </div>
 
-                    <div class="unidade-card"
+                    <div class="unidade-card" role="button" tabindex="0" aria-pressed="false"
                         data-map="https://maps.google.com/maps?q=Av.%20Bernardo%20Vieira%20de%20Melo%2C%201390%20-%20Piedade%2C%20Jaboat%C3%A3o%20dos%20Guararapes%20-%20PE&z=17&output=embed"
                         data-endereco="Av. Bernardo Vieira de Melo, 1390 - Piedade, Jaboatão dos Guararapes/PE"
                         data-mapslink="https://www.google.com/maps/search/?api=1&query=Av.%20Bernardo%20Vieira%20de%20Melo%2C%201390%20-%20Piedade%2C%20Jaboat%C3%A3o%20dos%20Guararapes%20-%20PE"
                         data-whatsapp="558179059047"
                         data-whatsapp-exibicao="(81) 97905-9047"
                         data-horario="Segunda a Quarta: 8h às 21h | Quinta a Sexta: 8h às 18h | Sábado: 8h às 17h">
-                        <h4><span class="unidade-prefixo">Unidade </span>Piedade</h4>
+                        <h3><span class="unidade-prefixo">Unidade </span>Piedade</h3>
                         <p>Av. Bernardo Vieira de Melo, 1390</p>
                         <span>Piedade, Jaboatão dos Guararapes / PE</span>
                     </div>
@@ -195,6 +197,7 @@
                     <div class="unidades-mapa" data-aos="fade-right" data-aos-duration="800">
                         <iframe
                             id="mapa-unidade"
+                            title="Mapa da unidade Pina"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.3751110723663!2d-34.88370012388902!3d-8.093780591943654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1fc9b9989baf%3A0x6dae4cb263b0ef23!2sCasa%20do%20Autista%20-%20Cl%C3%ADnica%20Especializada%20de%20Tratamento%20Multidisciplinar!5e0!3m2!1spt-BR!2sbr!4v1735860000000!5m2!1spt-BR!2sbr"
                             width="100%"
                             height="400"
@@ -205,22 +208,22 @@
                         </iframe>
                     </div>
 
-                    <div class="unidades-info" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="unidades-info" aria-live="polite" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
                         <p class="endereco-destaque" id="endereco-unidade">
-                            <i class="fas fa-map-marker-alt"></i>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                             <strong>Rua Capitão Rebelinho, 330</strong><br>
                             Pina, Recife/PE
                         </p>
                         
                         <div class="info-unidade-extra">
-                            <p><i class="far fa-clock"></i> <strong>Horário de Funcionamento:</strong></p>
+                            <p><i class="far fa-clock" aria-hidden="true"></i> <strong>Horário de Funcionamento:</strong></p>
                             <p id="horario-unidade" style="font-size: 0.95rem; margin-left: 1.5rem;">
                                 Segunda a Quarta: 8h às 21h<br>
                                 Quinta a Sexta: 8h às 18h<br>
                                 Sábado: 8h às 17h
                             </p>
-                            <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> <span id="whatsapp-unidade">(81) 97905-9047</span></p>
-                            <p id="telefone-unidade-linha"><i class="fas fa-phone-alt"></i> <strong>Telefone:</strong> <span id="telefone-unidade"><a href="tel:+558130728638">(81) 3072-8638</a></span></p>
+                            <p><i class="fab fa-whatsapp" aria-hidden="true"></i> <strong>WhatsApp:</strong> <span id="whatsapp-unidade">(81) 97905-9047</span></p>
+                            <p id="telefone-unidade-linha"><i class="fas fa-phone-alt" aria-hidden="true"></i> <strong>Telefone:</strong> <span id="telefone-unidade"><a href="tel:+558130728638">(81) 3072-8638</a></span></p>
                         </div>
                         
                         <a href="https://www.google.com/maps/place/Casa+do+Autista+-+Cl%C3%ADnica+Especializada+de+Tratamento+Multidisciplinar/@-8.0937935,-34.8836407,17z/data=!4m15!1m8!3m7!1s0x7ab1f6aa6106093:0x58daffe4020d864d!2sR.+Cap.+Rebelinho,+330+-+Pina,+Recife+-+PE,+51011-010!3b1!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11c4k_2l20!3m5!1s0x7ab1fc9b9989baf:0x6dae4cb263b0ef23!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11xrlkc_jm?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoKLDEwMDc5MjA2N0gBUAM%3D"
@@ -228,7 +231,7 @@
                             class="btn-mapa-minimalista"
                             target="_blank"
                             rel="noopener">
-                            <i class="fas fa-directions"></i> Rotas no Maps
+                            <i class="fas fa-directions" aria-hidden="true"></i> Rotas no Maps
                         </a>
                     </div>
                 </div>
@@ -240,74 +243,74 @@
         <div class="container footer-container">
 
             <div class="footer-col footer-unidade">
-                <h4>
+                <h3>
                     <button type="button" class="footer-toggle" aria-expanded="false" aria-controls="footer-pina">
                         Pina
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                </h4>
+                </h3>
                 <div class="footer-unidade-conteudo" id="footer-pina">
                     <a href="https://www.google.com/maps/place/Casa+do+Autista+-+Cl%C3%ADnica+Especializada+de+Tratamento+Multidisciplinar/@-8.0937935,-34.8836407,17z/data=!4m15!1m8!3m7!1s0x7ab1f6aa6106093:0x58daffe4020d864d!2sR.+Cap.+Rebelinho,+330+-+Pina,+Recife+-+PE,+51011-010!3b1!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11c4k_2l20!3m5!1s0x7ab1fc9b9989baf:0x6dae4cb263b0ef23!8m2!3d-8.0937806!4d-34.8837001!16s%2Fg%2F11xrlkc_jm?entry=ttu&g_ep=EgoyMDI5MTIwOS4wIKXMDSoKLDEwMDc5MjA2N0gBUAM%3D" target="_blank" rel="noopener" class="footer-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <span>Rua Capitão Rebelinho, 330<br>Pina, Recife / PE</span>
                     </a>
                     <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <span>(81) 97905-9047</span>
                     </a>
                     <a href="tel:+558130728638" class="footer-item">
-                        <i class="fas fa-phone-alt"></i>
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
                         <span>(81) 3072-8638</span>
                     </a>
                 </div>
             </div>
 
             <div class="footer-col footer-unidade">
-                <h4>
+                <h3>
                     <button type="button" class="footer-toggle" aria-expanded="false" aria-controls="footer-paulista">
                         Paulista
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                </h4>
+                </h3>
                 <div class="footer-unidade-conteudo" id="footer-paulista">
                     <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Marechal%20Floriano%20Peixoto%2C%2060%20-%20Centro%2C%20Paulista%20-%20PE" target="_blank" rel="noopener" class="footer-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <span>Av. Marechal Floriano Peixoto, 60<br>Centro, Paulista / PE</span>
                     </a>
                     <a href="https://wa.me/5581973334121" target="_blank" rel="noopener" class="footer-item" data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <span>(81) 97333-4121</span>
                     </a>
                     <a href="tel:+558140428053" class="footer-item">
-                        <i class="fas fa-phone-alt"></i>
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
                         <span>(81) 4042-8053</span>
                     </a>
                 </div>
             </div>
 
             <div class="footer-col footer-unidade">
-                <h4>
+                <h3>
                     <button type="button" class="footer-toggle" aria-expanded="false" aria-controls="footer-piedade">
                         Piedade
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                </h4>
+                </h3>
                 <div class="footer-unidade-conteudo" id="footer-piedade">
                     <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bernardo%20Vieira%20de%20Melo%2C%201390%20-%20Piedade%2C%20Jaboat%C3%A3o%20dos%20Guararapes%20-%20PE" target="_blank" rel="noopener" class="footer-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <span>Av. Bernardo Vieira de Melo, 1390<br>Piedade, Jaboatão dos Guararapes / PE</span>
                     </a>
                     <a href="https://wa.me/558179059047" target="_blank" rel="noopener" class="footer-item" data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <span>(81) 97905-9047</span>
                     </a>
                 </div>
             </div>
 
             <div class="footer-col">
-                <h4>Atendimento</h4>
+                <h3>Atendimento</h3>
                 <div class="footer-item footer-horario">
-                    <i class="far fa-clock"></i>
+                    <i class="far fa-clock" aria-hidden="true"></i>
                     <span>
                         Segunda a Quarta: 8h às 21h<br>
                         Quinta a Sexta: 8h às 18h<br>
@@ -315,20 +318,20 @@
                     </span>
                 </div>
                 <a href="mailto:clinicacasadoautista@gmail.com" class="footer-item">
-                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
                     <span>clinicacasadoautista@gmail.com</span>
                 </a>
             </div>
 
             <div class="footer-col">
-                <h4>Redes Sociais</h4>
+                <h3>Redes Sociais</h3>
 
                 <a href="https://www.instagram.com/casadoautistape/" target="_blank" rel="noopener" class="footer-social-link">
-                    <i class="fab fa-instagram"></i> @casadoautistape
+                    <i class="fab fa-instagram" aria-hidden="true"></i> @casadoautistape
                 </a>
 
                 <a href="https://www.facebook.com/profile.php?id=61579635053999" target="_blank" rel="noopener" class="footer-social-link">
-                    <i class="fab fa-facebook-f"></i> /casadoautistape
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i> /casadoautistape
                 </a>
             </div>
 
@@ -361,23 +364,23 @@
         <p class="whatsapp-float-menu-titulo">Agendar em qual unidade?</p>
         <a href="https://wa.me/558179059047" target="_blank" rel="noopener"
            data-whatsapp="558179059047" data-whatsapp-unidade="Pina">
-            <i class="fas fa-map-marker-alt"></i>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
             <span><strong>Pina</strong><small>Recife / PE</small></span>
         </a>
         <a href="https://wa.me/5581973334121" target="_blank" rel="noopener"
            data-whatsapp="5581973334121" data-whatsapp-unidade="Paulista">
-            <i class="fas fa-map-marker-alt"></i>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
             <span><strong>Paulista</strong><small>Centro, Paulista / PE</small></span>
         </a>
         <a href="https://wa.me/558179059047" target="_blank" rel="noopener"
            data-whatsapp="558179059047" data-whatsapp-unidade="Piedade">
-            <i class="fas fa-map-marker-alt"></i>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
             <span><strong>Piedade</strong><small>Jaboatão dos Guararapes / PE</small></span>
         </a>
     </div>
 
     <button type="button" class="whatsapp-float" aria-expanded="false" aria-controls="whatsapp-float-menu" aria-label="Agendar consulta pelo WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
         <span>Agendar Consulta</span>
     </button>
 

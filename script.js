@@ -289,6 +289,11 @@ function setupLogoInteraction() {
     logo.addEventListener('click', () => {
         if (!Utils.isMobile()) Utils.scrollToTop();
     });
+    logo.addEventListener('keydown', (e) => {
+        if (Utils.isMobile() || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        Utils.scrollToTop();
+    });
 }
 
 function setupUnidadesInteraction() {
@@ -314,8 +319,12 @@ function setupUnidadesInteraction() {
     function trocarUnidade(unidadeCard) {
         if (unidadeCard.classList.contains('active')) return;
 
-        unidadesCards.forEach(card => card.classList.remove('active'));
+        unidadesCards.forEach(card => {
+            card.classList.remove('active');
+            card.setAttribute('aria-pressed', 'false');
+        });
         unidadeCard.classList.add('active');
+        unidadeCard.setAttribute('aria-pressed', 'true');
 
         const troca = ++trocaAtual;
         if (unidadesContent) unidadesContent.classList.add('trocando');
@@ -339,6 +348,9 @@ function setupUnidadesInteraction() {
         const telefone = unidadeCard.dataset.telefone;
         const telefoneExibicao = unidadeCard.dataset.telefoneExibicao;
         const horario = unidadeCard.dataset.horario;
+        const nomeUnidade = unidadeCard.querySelector('h3').textContent.trim().toLowerCase().replace('unidade ', '');
+
+        mapaIframe.title = `Mapa da unidade ${nomeUnidade.charAt(0).toUpperCase()}${nomeUnidade.slice(1)}`;
 
         if (mapaSrc && mapaIframe && mapaIframe.getAttribute('src') !== mapaSrc) {
             mapaIframe.src = mapaSrc;
@@ -375,6 +387,11 @@ function setupUnidadesInteraction() {
 
     unidadesCards.forEach(card => {
         card.addEventListener('click', () => trocarUnidade(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            trocarUnidade(card);
+        });
     });
     
     const unidadeAtiva = document.querySelector('.unidade-card.active');
@@ -476,7 +493,7 @@ function renderServicos() {
                     aria-hidden="true">
                 </iconify-icon>
             </div>
-            <h4>${servico.titulo}</h4>
+            <h3>${servico.titulo}</h3>
             ${servico.subtitulo ? `<p class="card-subtitulo">${servico.subtitulo}</p>` : ''}
         </div>
     `).join('');
