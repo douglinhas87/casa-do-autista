@@ -41,6 +41,12 @@ const DOM_CACHE = {
 let mobileMenuScrollY = 0;
 
 const Utils = {
+    scrollBehavior: () => {
+        const semMovimento = document.documentElement.classList.contains('modo-calmo')
+            || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        return semMovimento ? 'auto' : 'smooth';
+    },
+
     debounce: (func, wait = 100) => {
         let timeout;
         return (...args) => {
@@ -64,7 +70,7 @@ const Utils = {
         
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: Utils.scrollBehavior()
         });
     },
 
@@ -164,7 +170,7 @@ function setupSmoothScroll() {
             
             if (targetElement) {
                 targetElement.scrollIntoView({
-                    behavior: 'smooth',
+                    behavior: Utils.scrollBehavior(),
                     block: 'start'
                 });
                 
@@ -572,7 +578,7 @@ window.addEventListener('load', function() {
     if (window.location.hash) {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: Utils.scrollBehavior()
         });
         
         setTimeout(function() {

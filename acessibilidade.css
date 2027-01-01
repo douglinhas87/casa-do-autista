@@ -27,7 +27,264 @@ main:focus {
     box-shadow: none !important;
 }
 
-/* Quem já pede menos movimento no sistema recebe isso */
+/* Painel */
+.a11y-botao {
+    position: fixed;
+    left: 2rem;
+    bottom: 2rem;
+    z-index: 1000;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #0e356a;
+    color: #fff;
+    cursor: pointer;
+}
+
+.a11y-painel {
+    position: fixed;
+    left: 2rem;
+    bottom: calc(2rem + 68px);
+    z-index: 1001;
+    width: min(290px, calc(100vw - 30px));
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    padding: 1rem;
+    border: 1px solid #c9d3df;
+    border-radius: 14px;
+    background: #fff;
+    color: #0e356a;
+}
+
+.a11y-painel[hidden] {
+    display: none;
+}
+
+.a11y-titulo {
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.a11y-painel button {
+    min-height: 44px;
+    border: 2px solid #5c7896;
+    border-radius: 10px;
+    background: #fff;
+    color: #0e356a;
+    font: inherit;
+    cursor: pointer;
+}
+
+.a11y-opcao {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 2.2rem 0.6rem 0.8rem;
+    position: relative;
+    text-align: left;
+}
+
+.a11y-opcao small {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.a11y-painel .a11y-opcao[aria-pressed="true"] {
+    border-color: #0e356a;
+    background: #0e356a;
+    color: #fff;
+}
+
+.a11y-opcao[aria-pressed="true"]::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    right: 0.9rem;
+    transform: translateY(-50%);
+    font-weight: 700;
+}
+
+.a11y-fonte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.a11y-fonte button {
+    width: 64px;
+    font-weight: 600;
+}
+
+.a11y-painel button[aria-disabled="true"] {
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.a11y-painel .a11y-restaurar {
+    width: 100%;
+    border-color: transparent;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .a11y-botao { left: 15px; bottom: 20px; }
+    .a11y-painel { left: 15px; bottom: 88px; }
+
+    body.menu-open .a11y-botao,
+    body.menu-open .a11y-painel { display: none; }
+}
+
+/* Com o texto ampliado, o rodapé quebra em menos colunas em vez de espremer */
+@media (min-width: 769px) {
+    html[style*="font-size"] .footer-container {
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        row-gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    html[style*="font-size"] .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[style*="font-size"] .footer-item span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    html[style*="font-size"] #servicos .cards-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[style*="font-size"] .unidades .unidades-container {
+        flex-wrap: wrap;
+    }
+
+    html[style*="font-size"] h2 {
+        overflow-wrap: break-word;
+    }
+}
+
+/* Modo calmo */
+html.modo-calmo {
+    scroll-behavior: auto !important;
+}
+
+html.modo-calmo *,
+html.modo-calmo *::before,
+html.modo-calmo *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.modo-calmo [data-aos],
+html.modo-calmo .card {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+html.modo-calmo .hero::before,
+html.modo-calmo .hero::after,
+html.modo-calmo .agendamento::after {
+    display: none;
+}
+
+html.modo-calmo .fita-autismo,
+html.modo-calmo header,
+html.modo-calmo header .container,
+html.modo-calmo nav.active,
+html.modo-calmo .hero,
+html.modo-calmo .agendamento,
+html.modo-calmo footer {
+    background: #2f4a63 !important;
+}
+
+html.modo-calmo .hero * {
+    text-shadow: none !important;
+}
+
+html.modo-calmo .essencia,
+html.modo-calmo .servicos,
+html.modo-calmo .unidades {
+    background: #f3f5f4 !important;
+}
+
+html.modo-calmo #servicos .card {
+    background: #fff !important;
+    border-color: #d5dcda !important;
+    box-shadow: none !important;
+}
+
+@media (min-width: 769px) {
+    html.modo-calmo .unidade-card.active {
+        background: #fff !important;
+    }
+}
+
+html.modo-calmo .icone-wrapper,
+html.modo-calmo .icone-servico {
+    color: #2f4a63 !important;
+}
+
+/* Alto contraste (vale também junto com o modo calmo) */
+html.alto-contraste .fita-autismo,
+html.alto-contraste header,
+html.alto-contraste header .container,
+html.alto-contraste nav.active,
+html.alto-contraste .hero,
+html.alto-contraste .agendamento,
+html.alto-contraste footer {
+    background: #000 !important;
+}
+
+html.alto-contraste .hero::before,
+html.alto-contraste .hero::after,
+html.alto-contraste .agendamento::after {
+    display: none;
+}
+
+html.alto-contraste .essencia,
+html.alto-contraste .servicos,
+html.alto-contraste .unidades,
+html.alto-contraste #servicos .card,
+html.alto-contraste .unidade-card,
+html.alto-contraste .unidades-info,
+html.alto-contraste .whatsapp-content,
+html.alto-contraste .whatsapp-footer {
+    background: #fff !important;
+}
+
+html.alto-contraste .essencia *,
+html.alto-contraste .servicos *,
+html.alto-contraste .unidades :not(.btn-mapa-minimalista):not(.btn-mapa-minimalista *),
+html.alto-contraste .beneficios-lista *,
+html.alto-contraste .cta-text,
+html.alto-contraste .whatsapp-footer * {
+    color: #000 !important;
+}
+
+html.alto-contraste #servicos .card,
+html.alto-contraste .unidade-card {
+    border: 2px solid #000 !important;
+}
+
+html.alto-contraste .unidade-card.active {
+    border-width: 5px !important;
+}
+
+html.alto-contraste .whatsapp-btn,
+html.alto-contraste .whatsapp-header,
+html.alto-contraste .btn-mapa-minimalista {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/* Quem já pede menos movimento no sistema recebe isso sem precisar do painel */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
 

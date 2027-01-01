@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="style.css"/>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="acessibilidade.css">
+    <script src="acessibilidade.js"></script>
     <link rel="icon" href="images/icons/favicon.png" type="image/x-icon">
 </head>
 <body>
@@ -359,6 +360,25 @@
             </div>
         </div>
     </footer>
+
+    <div class="a11y-painel" id="a11y-painel" role="region" aria-label="Opções de acessibilidade" hidden>
+        <p class="a11y-titulo">Acessibilidade</p>
+        <button type="button" class="a11y-opcao" data-a11y="calmo" aria-pressed="false">
+            <strong>Modo calmo</strong><small>Sem animações e com cores suaves</small>
+        </button>
+        <button type="button" class="a11y-opcao" data-a11y="contraste" aria-pressed="false">
+            <strong>Alto contraste</strong><small>Texto escuro em fundo claro</small>
+        </button>
+        <div class="a11y-fonte" role="group" aria-label="Tamanho do texto">
+            <button type="button" data-a11y-fonte="-1" aria-label="Diminuir texto">A−</button>
+            <span id="a11y-fonte-valor" aria-live="polite">100%</span>
+            <button type="button" data-a11y-fonte="1" aria-label="Aumentar texto">A+</button>
+        </div>
+        <button type="button" class="a11y-restaurar" id="a11y-restaurar">Restaurar padrão</button>
+    </div>
+    <button type="button" class="a11y-botao" id="a11y-botao" aria-expanded="false" aria-controls="a11y-painel" aria-label="Opções de acessibilidade">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M4.5 9l7.5 1.5L19.5 9M12 10.5V15M12 15l-3.5 6M12 15l3.5 6"/></svg>
+    </button>
 
     <div class="whatsapp-float-menu" id="whatsapp-float-menu" hidden>
         <p class="whatsapp-float-menu-titulo">Agendar em qual unidade?</p>
