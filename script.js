@@ -41,6 +41,12 @@ const DOM_CACHE = {
 let mobileMenuScrollY = 0;
 
 const Utils = {
+    scrollBehavior: () => {
+        const semMovimento = document.documentElement.classList.contains('modo-calmo')
+            || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        return semMovimento ? 'auto' : 'smooth';
+    },
+
     debounce: (func, wait = 100) => {
         let timeout;
         return (...args) => {
@@ -64,7 +70,7 @@ const Utils = {
         
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: Utils.scrollBehavior()
         });
     },
 
@@ -164,13 +170,11 @@ function setupSmoothScroll() {
             
             if (targetElement) {
                 targetElement.scrollIntoView({
-                    behavior: 'smooth',
+                    behavior: Utils.scrollBehavior(),
                     block: 'start'
                 });
                 
                 history.pushState(null, null, href);
-                
-                closeMobileMenu();
             }
         });
     });
@@ -181,6 +185,8 @@ function setupMobileMenu() {
     const nav = DOM_CACHE.nav;
     
     if (!menuBtn || !nav || !Utils.isMobile()) return;
+    if (menuBtn.dataset.menuPronto) return;
+    menuBtn.dataset.menuPronto = 'true';
     
     if (!menuBtn.querySelector('span')) {
         const span = document.createElement('span');
@@ -270,57 +276,30 @@ function setupMobileMenu() {
 function setupLogoInteraction() {
     const logo = DOM_CACHE.logo;
     if (!logo) return;
-    
-    function updateLogoBehavior() {
-        if (!Utils.isMobile()) {
-            logo.style.cursor = 'pointer';
-            logo.setAttribute('role', 'button');
-            logo.setAttribute('tabindex', '0');
-            logo.setAttribute('aria-label', 'Voltar ao topo da página');
-            
-            const newLogo = logo.cloneNode(true);
-            logo.parentNode.replaceChild(newLogo, logo);
-            
-            const currentLogo = document.querySelector('.logo');
-            currentLogo.addEventListener('click', function(e) {
-                e.preventDefault();
-                if (window.scrollY > 0) {
-                    Utils.scrollToTop();
-                }
-            });
-        } else {
-            logo.style.cursor = 'default';
-            logo.removeAttribute('role');
-            logo.removeAttribute('tabindex');
-            logo.removeAttribute('aria-label');
-            
-            const newLogo = logo.cloneNode(true);
-            logo.parentNode.replaceChild(newLogo, logo);
-        }
-    }
-    
-    updateLogoBehavior();
-    
-    window.addEventListener('resize', Utils.debounce(updateLogoBehavior, 250));
-}
 
-function setupSimpleLogoInteraction() {
-    const logo = document.querySelector('.logo');
-    if (!logo) return;
-    
-    setTimeout(() => {
-        if (!Utils.isMobile()) {
-            logo.style.cursor = 'pointer';
-            logo.setAttribute('aria-label', 'Voltar ao topo');
-            
-            logo.addEventListener('click', function(e) {
-                e.preventDefault();
-                if (window.scrollY > 0) {
-                    Utils.scrollToTop();
-                }
-            });
-        }
-    }, 500);
+    if (Utils.isMobile()) {
+        logo.style.cursor = 'default';
+        logo.removeAttribute('role');
+        logo.removeAttribute('tabindex');
+        logo.removeAttribute('aria-label');
+    } else {
+        logo.style.cursor = 'pointer';
+        logo.setAttribute('role', 'button');
+        logo.setAttribute('tabindex', '0');
+        logo.setAttribute('aria-label', 'Casa do Autista, voltar ao topo da página');
+    }
+
+    if (logo.dataset.logoPronto) return;
+    logo.dataset.logoPronto = 'true';
+
+    logo.addEventListener('click', () => {
+        if (!Utils.isMobile()) Utils.scrollToTop();
+    });
+    logo.addEventListener('keydown', (e) => {
+        if (Utils.isMobile() || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        Utils.scrollToTop();
+    });
 }
 
 function setupUnidadesInteraction() {
@@ -346,8 +325,12 @@ function setupUnidadesInteraction() {
     function trocarUnidade(unidadeCard) {
         if (unidadeCard.classList.contains('active')) return;
 
-        unidadesCards.forEach(card => card.classList.remove('active'));
+        unidadesCards.forEach(card => {
+            card.classList.remove('active');
+            card.setAttribute('aria-pressed', 'false');
+        });
         unidadeCard.classList.add('active');
+        unidadeCard.setAttribute('aria-pressed', 'true');
 
         const troca = ++trocaAtual;
         if (unidadesContent) unidadesContent.classList.add('trocando');
@@ -371,6 +354,9 @@ function setupUnidadesInteraction() {
         const telefone = unidadeCard.dataset.telefone;
         const telefoneExibicao = unidadeCard.dataset.telefoneExibicao;
         const horario = unidadeCard.dataset.horario;
+        const nomeUnidade = unidadeCard.querySelector('h3').textContent.trim().toLowerCase().replace('unidade ', '');
+
+        mapaIframe.title = `Mapa da unidade ${nomeUnidade.charAt(0).toUpperCase()}${nomeUnidade.slice(1)}`;
 
         if (mapaSrc && mapaIframe && mapaIframe.getAttribute('src') !== mapaSrc) {
             mapaIframe.src = mapaSrc;
@@ -407,6 +393,11 @@ function setupUnidadesInteraction() {
 
     unidadesCards.forEach(card => {
         card.addEventListener('click', () => trocarUnidade(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            trocarUnidade(card);
+        });
     });
     
     const unidadeAtiva = document.querySelector('.unidade-card.active');
@@ -508,7 +499,7 @@ function renderServicos() {
                     aria-hidden="true">
                 </iconify-icon>
             </div>
-            <h4>${servico.titulo}</h4>
+            <h3>${servico.titulo}</h3>
             ${servico.subtitulo ? `<p class="card-subtitulo">${servico.subtitulo}</p>` : ''}
         </div>
     `).join('');
@@ -587,7 +578,7 @@ window.addEventListener('load', function() {
     if (window.location.hash) {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: Utils.scrollBehavior()
         });
         
         setTimeout(function() {
@@ -605,8 +596,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (Utils.isMobile()) {
         setTimeout(() => window.scrollTo(0, 0), 100);
     }
-    
-    setupSimpleLogoInteraction();
 });
 
 if (document.readyState === 'loading') {
